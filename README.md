@@ -21,8 +21,8 @@ When users prompt for UI, you need guarantees. json-render gives AI a **constrai
 ### 1. Define Your Catalog (what AI can use)
 
 ```typescript
-import { createCatalog } from '@json-render/core';
-import { z } from 'zod';
+import { createCatalog } from "@json-render/core";
+import { z } from "zod";
 
 const catalog = createCatalog({
   components: {
@@ -33,20 +33,20 @@ const catalog = createCatalog({
     Metric: {
       props: z.object({
         label: z.string(),
-        valuePath: z.string(),      // Binds to your data
-        format: z.enum(['currency', 'percent', 'number']),
+        valuePath: z.string(), // Binds to your data
+        format: z.enum(["currency", "percent", "number"]),
       }),
     },
     Button: {
       props: z.object({
         label: z.string(),
-        action: ActionSchema,        // AI declares intent, you handle it
+        action: ActionSchema, // AI declares intent, you handle it
       }),
     },
   },
   actions: {
-    export_report: { description: 'Export dashboard to PDF' },
-    refresh_data: { description: 'Refresh all metrics' },
+    export_report: { description: "Export dashboard to PDF" },
+    refresh_data: { description: "Refresh all metrics" },
   },
 });
 ```
@@ -76,20 +76,27 @@ const registry = {
 ### 3. Let AI Generate
 
 ```tsx
-import { DataProvider, ActionProvider, Renderer, useUIStream } from '@json-render/react';
+import {
+  DataProvider,
+  ActionProvider,
+  Renderer,
+  useUIStream,
+} from "@json-render/react";
 
 function Dashboard() {
-  const { tree, send } = useUIStream({ api: '/api/generate' });
+  const { tree, send } = useUIStream({ api: "/api/generate" });
 
   return (
     <DataProvider initialData={{ revenue: 125000, growth: 0.15 }}>
-      <ActionProvider actions={{
-        export_report: () => downloadPDF(),
-        refresh_data: () => refetch(),
-      }}>
+      <ActionProvider
+        actions={{
+          export_report: () => downloadPDF(),
+          refresh_data: () => refetch(),
+        }}
+      >
         <input
           placeholder="Create a revenue dashboard..."
-          onKeyDown={(e) => e.key === 'Enter' && send(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && send(e.target.value)}
         />
         <Renderer tree={tree} components={registry} />
       </ActionProvider>
@@ -176,10 +183,10 @@ Actions with confirmation dialogs and callbacks:
 
 ## Packages
 
-| Package | Description |
-|---------|-------------|
-| `@json-render/core` | Types, schemas, visibility, actions, validation |
-| `@json-render/react` | React renderer, providers, hooks |
+| Package              | Description                                     |
+| -------------------- | ----------------------------------------------- |
+| `@json-render/core`  | Types, schemas, visibility, actions, validation |
+| `@json-render/react` | React renderer, providers, hooks                |
 
 ## Demo
 
@@ -228,3 +235,5 @@ json-render/
 ## License
 
 Apache-2.0
+
+Hello World
